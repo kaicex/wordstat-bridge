@@ -2,17 +2,18 @@
   <img src="assets/marquee-1400x560.jpg" alt="Wordstat Bridge — MCP Яндекс Вордстата для Claude" width="100%">
 </p>
 
-<h1 align="center">Wordstat Bridge</h1>
+<h1 align="center">Wordstat Bridge · Yandex Wordstat MCP</h1>
 
 <p align="center">
-  <b>MCP Яндекс Вордстата для Claude: сколько раз ищут запрос, что ещё ищут, сезонность, города и семантическое ядро.</b><br>
+  <b>Проверяйте частотность запросов, сравнивайте регионы и собирайте семантическое ядро в Claude или Codex.</b><br>
   Как Wordstat API, только без ключей и Yandex Cloud: данные берутся с wordstat.yandex.ru под вашим входом в Яндекс.
 </p>
 
 <p align="center">
-  <a href="https://chromewebstore.google.com/detail/deohadmdopjheebclbepkpiboiafjieo"><b>Установить из Chrome Web Store</b></a> ·
+  <a href="https://chromewebstore.google.com/detail/deohadmdopjheebclbepkpiboiafjieo?utm_source=github&utm_medium=referral&utm_campaign=wordstat-bridge"><b>Установить из Chrome Web Store</b></a> ·
   <a href="https://github.com/kaicex/wordstat-bridge/releases/latest/download/wordstat-bridge.mcpb"><b>Скачать для Claude Desktop</b></a> ·
   <a href="https://www.npmjs.com/package/wordstat-bridge-mcp">npm</a> ·
+  <a href="https://tentek.pro/wordstat?utm_source=github&utm_medium=referral&utm_campaign=wordstat-bridge">Сайт</a> ·
   <a href="mailto:kayratdesign@gmail.com">Поддержка</a>
 </p>
 
@@ -24,13 +25,11 @@
 
 ---
 
-## Зачем
+## С чего начать
 
-Открыть Вордстат, вбить фразу, скопировать таблицу, вставить в Claude. И так двадцать раз. А для
-официального API — Yandex Cloud, ключи и оплата запросов.
+> Сравни «ремонт телефонов» и «ремонт смартфонов» в Москве по месяцам за последний год. Покажи данные в таблице и отметь месяцы пикового спроса.
 
-С Wordstat Bridge вы просто спрашиваете Claude: **«Сколько ищут „купить велосипед“ в Москве и что ещё
-ищут рядом?»** Claude сам берёт свежие данные Вордстата и отвечает готовым разбором.
+Уточните регион и период в запросе. Так легче отличить сезонный всплеск от устойчивого роста.
 
 <p align="center">
   <img src="assets/screenshot-1.jpg" alt="MCP Яндекс Вордстата для Claude" width="49%">
@@ -50,28 +49,32 @@
   <img src="assets/screenshot-4.jpg" alt="Сезонность и города" width="49%">
 </p>
 
-## Установка за 2 минуты
+## Установка
 
-1. **Расширение в браузер** — [Wordstat Bridge в Chrome Web Store](https://chromewebstore.google.com/detail/deohadmdopjheebclbepkpiboiafjieo) (Chrome, Яндекс Браузер и другие на Chromium).
+1. **Расширение в браузер** — [Wordstat Bridge в Chrome Web Store](https://chromewebstore.google.com/detail/deohadmdopjheebclbepkpiboiafjieo?utm_source=github&utm_medium=referral&utm_campaign=wordstat-bridge) (Chrome, Яндекс Браузер и другие на Chromium).
    После установки откроется гид по остальным шагам.
-2. **Сервер в Claude:**
+2. **Выберите один способ подключения MCP-сервера.**
    - **Claude Desktop** — скачайте [`wordstat-bridge.mcpb`](https://github.com/kaicex/wordstat-bridge/releases/latest/download/wordstat-bridge.mcpb)
      и откройте двойным кликом.
    - **Claude Code** — одна команда:
      ```
      claude mcp add --scope user wordstat -- npx -y wordstat-bridge-mcp
      ```
-3. **Войдите в Яндекс** на wordstat.yandex.ru в том же браузере и спрашивайте Claude.
+   - **Codex CLI** — выполните `codex mcp add wordstat -- npx -y wordstat-bridge-mcp` и откройте новую сессию.
+3. **Войдите в Яндекс** на wordstat.yandex.ru в том же браузере и повторите пример выше.
 
-## Бесплатно и PRO
+Бесплатно доступны 30 запросов и одно семантическое ядро в день. PRO снимает эти ограничения.
 
-Бесплатно — 30 запросов к Вордстату и 1 семантическое ядро в день. PRO без лимитов: 490 ₽ в месяц,
-1 290 ₽ за 3 месяца, 3 990 ₽ за год. Оформить — в окне расширения.
+## English
+
+**Yandex Wordstat MCP server for Claude and Codex.** Compare search volumes by city, check seasonality and group related keywords. Install the [Chrome extension](https://chromewebstore.google.com/detail/deohadmdopjheebclbepkpiboiafjieo?utm_source=github&utm_medium=referral&utm_campaign=wordstat-bridge), sign in to Yandex Wordstat and connect one MCP client using the commands above.
+
+> Compare monthly demand for “ремонт телефонов” and “ремонт смартфонов” in Moscow over the last year. Show the data as a table.
 
 ## Как это работает
 
 ```
-Claude
+Claude / Codex
   │  MCP
   ▼
 сервер Wordstat Bridge — на вашем компьютере
@@ -94,3 +97,7 @@ wordstat.yandex.ru — под вашим входом в Яндекс
 ООО «Яндекс», Claude — товарный знак Anthropic.
 
 © Tentek. Все права защищены.
+
+---
+
+[**Tentek**](https://github.com/kaicex/tentek-tools)  ·  [Tentek Poster](https://github.com/kaicex/tentek-poster-releases)  ·  [Парсер 2ГИС](https://github.com/kaicex/2gis-parser)
