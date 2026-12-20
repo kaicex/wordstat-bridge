@@ -1,0 +1,22 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.kaicex/wordstat-bridge",
+  "title": "Wordstat Bridge",
+  "description": "Explore Yandex Wordstat search volumes and trends. Requires the Wordstat Bridge extension.",
+  "version": "1.0.3",
+  "websiteUrl": "https://tentek.pro/wordstat",
+  "repository": {
+    "url": "https://github.com/kaicex/wordstat-bridge",
+    "source": "github"
+  },
+  "packages": [
+    {
+      "registryType": "mcpb",
+      "identifier": "https://github.com/kaicex/wordstat-bridge/releases/download/v1.0.3/wordstat-bridge.mcpb",
+      "fileSha256": "88008187a2d3436d18dc44a3b5e92dcfc7096b0c671a78785cb85e0e2d41a728",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}
