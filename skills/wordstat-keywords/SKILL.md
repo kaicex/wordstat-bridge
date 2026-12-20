@@ -14,6 +14,18 @@ description: "Собери семантическое ядро и распред
 3. Если exact отсутствует у важных фраз, запроси wordstat_frequencies с mode=both. top_count показывает лидера группы. При обрезанном ответе укажи, сколько групп показано из clusters_found.
 4. Выведи «страница / главный запрос / варианты / частота лидера / что ответить». Сопоставь с существующими URL, если даны. Новые адреса пометь как предложения. Отдельно перечисли исключения с причинами.
 
+## Connect Wordstat Bridge · Подключение
+
+Only for live Yandex data. For an uploaded export, work from the file without requiring installation. Ask the user to sign in to [Yandex Wordstat](https://wordstat.yandex.ru/) in the same browser profile.
+
+If the connection is missing, show only the missing steps in the user's language. For an existing connection, check `wordstat_status` on the Wordstat Bridge server first. Skip setup when it is ready.
+
+1. [Install Wordstat Bridge from Chrome Web Store](https://chromewebstore.google.com/detail/deohadmdopjheebclbepkpiboiafjieo?utm_source=agent_skills&utm_medium=setup&utm_campaign=wordstat-keywords) · [Setup guide / Инструкция](https://tentek.pro/wordstat?utm_source=agent_skills&utm_medium=setup&utm_campaign=wordstat-keywords)
+2. The Tentek plugin includes the MCP server configuration. If it is already installed, enable it instead of registering a second server. For a standalone skill without MCP, offer the matching terminal command (Node.js 20+ and npm required).
+   - Claude Code — `claude mcp add --scope user wordstat -- npx -y wordstat-bridge-mcp@1.0.3`
+   - Codex CLI — `codex mcp add wordstat -- npx -y wordstat-bridge-mcp@1.0.3`
+3. Let the user install and sign in themselves. After reconnecting or opening a new session, verify `wordstat_status` and resume the original request. If the operation may already have run, check its result before retrying.
+
 ## Пример запроса
 
 > Собери ядро для доставки цветов в Казани. Магазин работает до 20 часов.

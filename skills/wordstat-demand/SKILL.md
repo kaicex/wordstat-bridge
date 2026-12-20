@@ -14,6 +14,18 @@ description: "Проверь спрос на товар или услугу по
 3. Для сезонности вызови wordstat_dynamics по главной фразе. Сравни полные месяцы год к году, укажи пропуски. Один пик не доказывает ежегодную сезонность.
 4. Верни таблицу «запрос / базовая / точная / намерение», обычный диапазон и пики с датами, если доступны. Предложи один проверяемый тест предложения и метрику реальных обращений.
 
+## Connect Wordstat Bridge · Подключение
+
+Only for live Yandex data. For an uploaded export, work from the file without requiring installation. Ask the user to sign in to [Yandex Wordstat](https://wordstat.yandex.ru/) in the same browser profile.
+
+If the connection is missing, show only the missing steps in the user's language. For an existing connection, check `wordstat_status` on the Wordstat Bridge server first. Skip setup when it is ready.
+
+1. [Install Wordstat Bridge from Chrome Web Store](https://chromewebstore.google.com/detail/deohadmdopjheebclbepkpiboiafjieo?utm_source=agent_skills&utm_medium=setup&utm_campaign=wordstat-demand) · [Setup guide / Инструкция](https://tentek.pro/wordstat?utm_source=agent_skills&utm_medium=setup&utm_campaign=wordstat-demand)
+2. The Tentek plugin includes the MCP server configuration. If it is already installed, enable it instead of registering a second server. For a standalone skill without MCP, offer the matching terminal command (Node.js 20+ and npm required).
+   - Claude Code — `claude mcp add --scope user wordstat -- npx -y wordstat-bridge-mcp@1.0.3`
+   - Codex CLI — `codex mcp add wordstat -- npx -y wordstat-bridge-mcp@1.0.3`
+3. Let the user install and sign in themselves. After reconnecting or opening a new session, verify `wordstat_status` and resume the original request. If the operation may already have run, check its result before retrying.
+
 ## Пример запроса
 
 > Проверь спрос на доставку цветов в Казани и отдели сезонные пики от обычных месяцев.
