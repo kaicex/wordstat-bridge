@@ -25,6 +25,18 @@
 
 ---
 
+## Skills for Claude Code & Codex
+
+[Подключите расширение и MCP / Set up the extension and MCP](https://tentek.pro/wordstat?utm_source=github&utm_medium=skills&utm_campaign=wordstat-bridge).
+Скопируйте папку выбранного навыка целиком в `.claude/skills/` (Claude Code) или `.agents/skills/` (Codex) в корне проекта. Откройте новую сессию в проекте. Навык задаёт порядок действий, данные и инструменты предоставляет MCP.
+
+Copy the selected folder into [Claude Code](https://code.claude.com/docs/en/skills) (`.claude/skills/`) or [Codex](https://developers.openai.com/codex/skills/) (`.agents/skills/`) in your project. Start a new session with the MCP connected.
+
+- [Оценка спроса в Яндексе](skills/wordstat-demand/SKILL.md) · `/wordstat-demand` / `$wordstat-demand` — Проверь спрос на доставку цветов в Казани и отдели сезонные пики от обычных месяцев.
+- [Семантическое ядро](skills/wordstat-keywords/SKILL.md) · `/wordstat-keywords` / `$wordstat-keywords` — Собери ядро для доставки цветов в Казани. Магазин работает до 20 часов.
+- [Сравнение ниш](skills/wordstat-niches/SKILL.md) · `/wordstat-niches` / `$wordstat-niches` — Сравни в Казани букеты невесты и цветы в коробке. Какую категорию проверить первой?
+<!-- skills-end -->
+
 ## С чего начать
 
 > Сравни «ремонт телефонов» и «ремонт смартфонов» в Москве по месяцам за последний год. Покажи данные в таблице и отметь месяцы пикового спроса.
